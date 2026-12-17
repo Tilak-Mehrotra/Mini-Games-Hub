@@ -1,15 +1,11 @@
 /* ============================================
    MINI GAMES HUB
    GAME STYLES: Rustic Arcade Theme
-   Colours come from the variables in style.css
-   (--wood-dark, --brass, --cream, --rust ...).
 ============================================ */
 
 
 /* ============================================
    SHARED GAME PANEL
-   Every game sits inside a wooden plaque.
-   One shared rule keeps all five consistent.
 ============================================ */
 
 .tic-tac-toe-container,
@@ -38,7 +34,9 @@
 .snake-container       { max-width: 550px; }
 .pong-container        { max-width: 750px; }
 
-/* Small dark "scoreboard" boxes used inside the plaques */
+
+/* Scoreboard boxes */
+
 .rps-score,
 .memory-stat,
 .snake-scoreboard,
@@ -49,7 +47,9 @@
     border-radius: 4px;
 }
 
-/* Small grey-gold label text above the numbers */
+
+/* Scoreboard labels */
+
 .rps-score-label,
 .memory-label,
 .snake-score-label,
@@ -110,6 +110,7 @@
     justify-content: center;
     align-items: center;
     padding: 30px 15px;
+    position: relative;
 }
 
 .game-controls {
@@ -122,7 +123,6 @@
 
 /* ============================================
    GAME STATUS
-   Looks like a little brass message plate.
 ============================================ */
 
 #game-status {
@@ -166,7 +166,6 @@
     transition: 0.2s ease;
 }
 
-/* the player whose turn it is gets a brass border */
 .player-indicator.active {
     border-color: var(--mustard);
     color: var(--cream);
@@ -428,7 +427,6 @@
     font-weight: 800;
 }
 
-/* card face-down: a brass-edged rust card with a "?" */
 .memory-card-front {
     background: var(--rust);
     border: 3px solid #000;
@@ -443,7 +441,6 @@
     background: #c9573a;
 }
 
-/* card face-up: cream card with the picture */
 .memory-card-back {
     background: var(--cream);
     border: 3px solid #000;
@@ -534,6 +531,10 @@
     max-width: 400px;
     aspect-ratio: 1 / 1;
     height: auto;
+
+    /* Important for swipe controls */
+    touch-action: none;
+    box-sizing: border-box;
 }
 
 
@@ -569,15 +570,25 @@
     height: auto;
     max-width: 600px;
     aspect-ratio: 3 / 2;
+
+    background: #16302e;
+    border: 4px solid #000;
+    border-radius: 6px;
+    box-shadow: 0 0 0 3px var(--brass);
+
+    /* Prevent page scrolling while dragging paddle */
+    touch-action: none;
+    box-sizing: border-box;
 }
 
 
 /* ============================================
-   CONTROLS HELP TEXT (Snake and Pong)
+   CONTROLS HELP TEXT
 ============================================ */
 
 .snake-controls-info,
-.pong-controls-info {
+.pong-controls-info,
+.pong-controls {
     text-align: center;
     margin-top: 20px;
     color: var(--cream-dim);
@@ -585,7 +596,34 @@
 }
 
 .snake-controls-info strong,
-.pong-controls-info strong {
+.pong-controls-info strong,
+.pong-controls strong {
+    color: var(--mustard);
+}
+
+
+/* ============================================
+   PONG GAME OVER
+============================================ */
+
+.pong-game-over {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: rgba(26, 17, 10, 0.88);
+    color: var(--cream);
+    text-align: center;
+}
+
+.pong-game-over h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
     color: var(--mustard);
 }
 
@@ -613,30 +651,94 @@
         box-shadow: 5px 5px 0 #000;
     }
 
-    .tic-tac-toe-info { gap: 8px; margin-bottom: 16px; }
-    .player-indicator { padding: 10px 5px; font-size: 0.85rem; }
-    .player-symbol    { font-size: 1.2rem; }
-    .tic-tac-toe-board { gap: 8px; }
+    .tic-tac-toe-info {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
 
-    .rps-battle-area { gap: 10px; }
-    .rps-choice-display { width: 90px; height: 90px; font-size: 3rem; }
-    .rps-vs { font-size: 1.1rem; }
-    .rps-choice-btn { padding: 14px 6px; gap: 6px; }
-    .rps-choice-btn span:first-child { font-size: 2rem; }
-    .rps-choice-btn span:last-child  { font-size: 0.75rem; }
-    .rps-score span:last-child { font-size: 1.5rem; }
+    .player-indicator {
+        padding: 10px 5px;
+        font-size: 0.85rem;
+    }
 
-    .memory-board { gap: 8px; }
-    .memory-card-front { font-size: 1.5rem; }
-    .memory-card-back  { font-size: 2rem; }
-    .memory-info { gap: 8px; }
-    .memory-stat { padding: 10px 5px; }
-    .memory-stat span:last-child { font-size: 1.3rem; }
+    .player-symbol {
+        font-size: 1.2rem;
+    }
+
+    .tic-tac-toe-board {
+        gap: 8px;
+    }
+
+    .rps-battle-area {
+        gap: 10px;
+    }
+
+    .rps-choice-display {
+        width: 90px;
+        height: 90px;
+        font-size: 3rem;
+    }
+
+    .rps-vs {
+        font-size: 1.1rem;
+    }
+
+    .rps-choice-btn {
+        padding: 14px 6px;
+        gap: 6px;
+    }
+
+    .rps-choice-btn span:first-child {
+        font-size: 2rem;
+    }
+
+    .rps-choice-btn span:last-child {
+        font-size: 0.75rem;
+    }
+
+    .rps-score span:last-child {
+        font-size: 1.5rem;
+    }
+
+    .memory-board {
+        gap: 8px;
+    }
+
+    .memory-card-front {
+        font-size: 1.5rem;
+    }
+
+    .memory-card-back {
+        font-size: 2rem;
+    }
+
+    .memory-info {
+        gap: 8px;
+    }
+
+    .memory-stat {
+        padding: 10px 5px;
+    }
+
+    .memory-stat span:last-child {
+        font-size: 1.3rem;
+    }
 
     .snake-controls-info,
-    .pong-controls-info { font-size: 0.85rem; }
+    .pong-controls-info,
+    .pong-controls {
+        font-size: 0.85rem;
+    }
 
-    .pong-scoreboard { gap: 10px; }
-    .pong-score { padding: 10px; }
-    .pong-score span:last-child { font-size: 1.5rem; }
+    .pong-scoreboard {
+        gap: 10px;
+    }
+
+    .pong-score {
+        padding: 10px;
+    }
+
+    .pong-score span:last-child {
+        font-size: 1.5rem;
+    }
 }

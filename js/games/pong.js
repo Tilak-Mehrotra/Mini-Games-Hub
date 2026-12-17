@@ -25,6 +25,13 @@ let playerPaddle;
 let computerPaddle;
 
 
+// Touch control variables
+
+let isDragging = false;
+
+let activePointerId = null;
+
+
 // ============================================
 // GAME SETTINGS
 // ============================================
@@ -37,13 +44,10 @@ const PADDLE_HEIGHT = 80;
 
 const BALL_SIZE = 10;
 
-// Slower initial ball speed
 const INITIAL_BALL_SPEED = 3;
 
-// Maximum ball speed
 const MAX_BALL_SPEED = 5;
 
-// Very gradual acceleration
 const SPEED_INCREMENT = 0.15;
 
 const WINNING_SCORE = 5;
@@ -62,7 +66,12 @@ export function initializePong() {
 
     keys = {};
 
+    isDragging = false;
+    activePointerId = null;
+
+
     const gameStage = document.getElementById("game-stage");
+
 
     gameStage.innerHTML = `
         <div class="pong-container">
@@ -70,18 +79,27 @@ export function initializePong() {
             <div class="pong-scoreboard">
 
                 <div class="pong-score">
+
                     <span class="pong-label">YOU</span>
+
                     <span id="player-score">0</span>
+
                 </div>
+
 
                 <div class="pong-divider">:</div>
 
+
                 <div class="pong-score">
+
                     <span class="pong-label">COMPUTER</span>
+
                     <span id="computer-score">0</span>
+
                 </div>
 
             </div>
+
 
             <canvas
                 id="pong-canvas"
@@ -89,26 +107,69 @@ export function initializePong() {
                 height="${CANVAS_HEIGHT}">
             </canvas>
 
+
             <div class="pong-controls">
-                <p>Move your paddle using <strong>W / S</strong> or <strong>↑ / ↓</strong></p>
+
+                <p>
+                    Desktop: <strong>W / S</strong> or
+                    <strong>↑ / ↓</strong>
+                </p>
+
+                <p>
+                    Mobile: <strong>Touch and drag</strong>
+                    your paddle up or down.
+                </p>
+
             </div>
 
         </div>
     `;
 
+
+    // Get canvas
+
     canvas = document.getElementById("pong-canvas");
+
     ctx = canvas.getContext("2d");
+
+
+    // Create paddles
 
     createPaddles();
 
+
+    // Reset ball
+
     resetBall();
+
+
+    // Draw initial game
 
     drawGame();
 
+
+    // Keyboard controls
+
     document.addEventListener("keydown", handleKeyDown);
+
     document.addEventListener("keyup", handleKeyUp);
 
+
+    // Mobile touch controls
+
+    canvas.addEventListener("pointerdown", handlePointerDown);
+
+    canvas.addEventListener("pointermove", handlePointerMove);
+
+    canvas.addEventListener("pointerup", handlePointerUp);
+
+    canvas.addEventListener("pointercancel", handlePointerCancel);
+
+
+    // Start game loop
+
     gameLoop();
+
 }
 
 
@@ -119,20 +180,34 @@ export function initializePong() {
 function createPaddles() {
 
     playerPaddle = {
+
         x: 20,
+
         y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2,
+
         width: PADDLE_WIDTH,
+
         height: PADDLE_HEIGHT,
+
         speed: 6
+
     };
 
+
     computerPaddle = {
+
         x: CANVAS_WIDTH - 20 - PADDLE_WIDTH,
+
         y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2,
+
         width: PADDLE_WIDTH,
+
         height: PADDLE_HEIGHT,
+
         speed: 3
+
     };
+
 }
 
 
@@ -143,7 +218,9 @@ function createPaddles() {
 function resetBall(direction = 1) {
 
     ball = {
+
         x: CANVAS_WIDTH / 2 - BALL_SIZE / 2,
+
         y: CANVAS_HEIGHT / 2 - BALL_SIZE / 2,
 
         size: BALL_SIZE,
@@ -153,6 +230,7 @@ function resetBall(direction = 1) {
         speedY: (Math.random() * 2 - 1) * INITIAL_BALL_SPEED,
 
         maxSpeed: MAX_BALL_SPEED
+
     };
 
 }
@@ -164,17 +242,24 @@ function resetBall(direction = 1) {
 
 function handleKeyDown(event) {
 
+    if (!gameActive) return;
+
     const key = event.key.toLowerCase();
 
+
     // Prevent page scrolling when playing Pong
+
     if (
         key === "arrowup" ||
         key === "arrowdown" ||
         key === "arrowleft" ||
         key === "arrowright"
     ) {
+
         event.preventDefault();
+
     }
+
 
     keys[key] = true;
 
@@ -184,6 +269,137 @@ function handleKeyDown(event) {
 function handleKeyUp(event) {
 
     keys[event.key.toLowerCase()] = false;
+
+}
+
+
+// ============================================
+// MOBILE TOUCH CONTROLS
+// ============================================
+
+// Convert the screen's touch position into
+// the canvas's internal coordinate system.
+
+function movePlayerPaddleToPointer(event) {
+
+    if (!canvas || !playerPaddle) return;
+
+
+    const rect = canvas.getBoundingClientRect();
+
+
+    // Calculate scaling between displayed canvas
+    // size and original 600 x 400 canvas.
+
+    const scaleY = CANVAS_HEIGHT / rect.height;
+
+
+    const pointerY =
+        (event.clientY - rect.top) * scaleY;
+
+
+    // Keep paddle centred around the finger
+
+    playerPaddle.y =
+        pointerY - playerPaddle.height / 2;
+
+
+    // Prevent paddle from leaving the canvas
+
+    if (playerPaddle.y < 0) {
+
+        playerPaddle.y = 0;
+
+    }
+
+
+    if (
+        playerPaddle.y + playerPaddle.height > CANVAS_HEIGHT
+    ) {
+
+        playerPaddle.y =
+            CANVAS_HEIGHT - playerPaddle.height;
+
+    }
+
+}
+
+
+// ============================================
+// TOUCH START
+// ============================================
+
+function handlePointerDown(event) {
+
+    if (!gameActive) return;
+
+    event.preventDefault();
+
+
+    isDragging = true;
+
+    activePointerId = event.pointerId;
+
+
+    // Capture pointer so dragging continues
+    // even if the finger moves outside the canvas.
+
+    canvas.setPointerCapture(event.pointerId);
+
+
+    // Move paddle immediately to touch position
+
+    movePlayerPaddleToPointer(event);
+
+}
+
+
+// ============================================
+// TOUCH MOVE
+// ============================================
+
+function handlePointerMove(event) {
+
+    if (!gameActive) return;
+
+    if (!isDragging) return;
+
+    if (event.pointerId !== activePointerId) return;
+
+    event.preventDefault();
+
+
+    movePlayerPaddleToPointer(event);
+
+}
+
+
+// ============================================
+// TOUCH END
+// ============================================
+
+function handlePointerUp(event) {
+
+    if (event.pointerId !== activePointerId) return;
+
+    isDragging = false;
+
+    activePointerId = null;
+
+}
+
+
+// ============================================
+// TOUCH CANCEL
+// ============================================
+
+function handlePointerCancel(event) {
+
+    if (event.pointerId !== activePointerId) return;
+
+    isDragging = false;
+
+    activePointerId = null;
 
 }
 
@@ -201,15 +417,23 @@ function updateGame() {
     // PLAYER MOVEMENT
     // ----------------------------------------
 
-    if (keys["w"] || keys["arrowup"]) {
+    // Keyboard movement is disabled while
+    // the player is dragging the paddle.
 
-        playerPaddle.y -= playerPaddle.speed;
+    if (!isDragging) {
 
-    }
+        if (keys["w"] || keys["arrowup"]) {
 
-    if (keys["s"] || keys["arrowdown"]) {
+            playerPaddle.y -= playerPaddle.speed;
 
-        playerPaddle.y += playerPaddle.speed;
+        }
+
+
+        if (keys["s"] || keys["arrowdown"]) {
+
+            playerPaddle.y += playerPaddle.speed;
+
+        }
 
     }
 
@@ -222,9 +446,13 @@ function updateGame() {
 
     }
 
-    if (playerPaddle.y + playerPaddle.height > CANVAS_HEIGHT) {
 
-        playerPaddle.y = CANVAS_HEIGHT - playerPaddle.height;
+    if (
+        playerPaddle.y + playerPaddle.height > CANVAS_HEIGHT
+    ) {
+
+        playerPaddle.y =
+            CANVAS_HEIGHT - playerPaddle.height;
 
     }
 
@@ -238,6 +466,7 @@ function updateGame() {
 
     const ballCenter =
         ball.y + ball.size / 2;
+
 
     if (computerCenter < ballCenter - 15) {
 
@@ -260,9 +489,13 @@ function updateGame() {
 
     }
 
-    if (computerPaddle.y + computerPaddle.height > CANVAS_HEIGHT) {
 
-        computerPaddle.y = CANVAS_HEIGHT - computerPaddle.height;
+    if (
+        computerPaddle.y + computerPaddle.height > CANVAS_HEIGHT
+    ) {
+
+        computerPaddle.y =
+            CANVAS_HEIGHT - computerPaddle.height;
 
     }
 
@@ -272,6 +505,7 @@ function updateGame() {
     // ----------------------------------------
 
     ball.x += ball.speedX;
+
     ball.y += ball.speedY;
 
 
@@ -282,13 +516,16 @@ function updateGame() {
     if (ball.y <= 0) {
 
         ball.y = 0;
+
         ball.speedY *= -1;
 
     }
 
+
     if (ball.y + ball.size >= CANVAS_HEIGHT) {
 
         ball.y = CANVAS_HEIGHT - ball.size;
+
         ball.speedY *= -1;
 
     }
@@ -350,7 +587,9 @@ function updateGame() {
 
         updateScore();
 
+
         if (checkWinner()) return;
+
 
         resetBall(1);
 
@@ -367,7 +606,9 @@ function updateGame() {
 
         updateScore();
 
+
         if (checkWinner()) return;
+
 
         resetBall(-1);
 
@@ -382,16 +623,16 @@ function updateGame() {
 
 function graduallyIncreaseSpeed() {
 
-    // Increase speedX gradually but never exceed maximum
-
     const direction = ball.speedX >= 0 ? 1 : -1;
 
     const currentSpeed = Math.abs(ball.speedX);
+
 
     const newSpeed = Math.min(
         currentSpeed + SPEED_INCREMENT,
         MAX_BALL_SPEED
     );
+
 
     ball.speedX = newSpeed * direction;
 
@@ -404,6 +645,7 @@ function graduallyIncreaseSpeed() {
         Math.abs(ball.speedY) + SPEED_INCREMENT,
         MAX_BALL_SPEED
     );
+
 
     ball.speedY = verticalSpeed * verticalDirection;
 
@@ -422,22 +664,28 @@ function adjustBallAngle(paddle) {
     const ballCenter =
         ball.y + ball.size / 2;
 
+
     const hitPosition =
         (ballCenter - paddleCenter) / (paddle.height / 2);
 
-    // Keep angle reasonable
 
     const angle = hitPosition * 0.7;
+
 
     const speed = Math.sqrt(
         ball.speedX * ball.speedX +
         ball.speedY * ball.speedY
     );
 
+
     ball.speedY = speed * Math.sin(angle);
 
+
     ball.speedX = Math.sqrt(
-        Math.max(0, speed * speed - ball.speedY * ball.speedY)
+        Math.max(
+            0,
+            speed * speed - ball.speedY * ball.speedY
+        )
     ) * (ball.speedX >= 0 ? 1 : -1);
 
 }
@@ -449,9 +697,11 @@ function adjustBallAngle(paddle) {
 
 function updateScore() {
 
-    document.getElementById("player-score").textContent = playerScore;
+    document.getElementById("player-score").textContent =
+        playerScore;
 
-    document.getElementById("computer-score").textContent = computerScore;
+    document.getElementById("computer-score").textContent =
+        computerScore;
 
 }
 
@@ -472,6 +722,7 @@ function checkWinner() {
 
     }
 
+
     if (computerScore >= WINNING_SCORE) {
 
         gameActive = false;
@@ -481,6 +732,7 @@ function checkWinner() {
         return true;
 
     }
+
 
     return false;
 
@@ -499,10 +751,13 @@ function showGameOver(message) {
 
     gameOverScreen.className = "pong-game-over";
 
+
     gameOverScreen.innerHTML = `
         <h2>${message}</h2>
+
         <p>Final Score: ${playerScore} - ${computerScore}</p>
     `;
+
 
     gameStage.appendChild(gameOverScreen);
 
@@ -597,11 +852,19 @@ function drawGame() {
 
 function gameLoop() {
 
+    if (!gameActive) return;
+
+
     updateGame();
 
     drawGame();
 
-    animationFrame = requestAnimationFrame(gameLoop);
+
+    if (gameActive) {
+
+        animationFrame = requestAnimationFrame(gameLoop);
+
+    }
 
 }
 
@@ -614,19 +877,50 @@ export function cleanupPong() {
 
     gameActive = false;
 
+
+    // Stop animation
+
     cancelAnimationFrame(animationFrame);
+
+
+    // Remove keyboard listeners
 
     document.removeEventListener("keydown", handleKeyDown);
 
     document.removeEventListener("keyup", handleKeyUp);
 
+
+    // Remove touch listeners
+
+    if (canvas) {
+
+        canvas.removeEventListener("pointerdown", handlePointerDown);
+
+        canvas.removeEventListener("pointermove", handlePointerMove);
+
+        canvas.removeEventListener("pointerup", handlePointerUp);
+
+        canvas.removeEventListener("pointercancel", handlePointerCancel);
+
+    }
+
+
+    // Reset variables
+
     canvas = null;
+
     ctx = null;
 
     ball = null;
+
     playerPaddle = null;
+
     computerPaddle = null;
 
     keys = {};
+
+    isDragging = false;
+
+    activePointerId = null;
 
 }
