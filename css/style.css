@@ -1,8 +1,9 @@
-
 /* =========================================
    MINI GAMES HUB
-   Main Website Stylesheet
-   Retro Arcade Theme
+   Main Stylesheet: Rustic Arcade Theme
+   Idea: an old wooden games parlour.
+   Dark planks, brass trim, faded paint,
+   and a glowing cabinet screen.
 ========================================= */
 
 
@@ -11,34 +12,38 @@
 ========================================= */
 
 :root {
-    /* Backgrounds */
-    --bg-primary: #120e17;
-    --bg-secondary: #1c1420;
-    --bg-card: #251a26;
+    /* Wood and paint colours */
+    --wood-dark: #1a110a;
+    --wood-mid: #2e1d11;
+    --wood-light: #5a3a1f;
+    --cream: #f2e2c0;
+    --cream-dim: #c9b793;
+    --rust: #b5472a;
+    --mustard: #e0a030;
+    --brass: #c9953c;
+    --teal: #3f7f78;
 
-    /* Arcade Colors */
-    --accent-purple: #b56cff;
-    --accent-blue: #ff9d35;
-    --accent-cyan: #ffd166;
-    --accent-red: #ff5c5c;
-    --accent-green: #8ee06b;
+    /* Fonts */
+    --font-display: 'Rye', 'Georgia', serif;
+    --font-body: 'Bitter', 'Georgia', serif;
 
-    /* Text */
-    --text-primary: #fff2df;
-    --text-secondary: #c4b3a1;
+    /* Chunky "pixel" shadow used on buttons and plaques */
+    --pixel-shadow: 4px 4px 0 #000;
 
-    /* Borders */
-    --border-color: rgba(255, 174, 75, 0.18);
+    --transition: all 0.2s ease;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(
-        135deg,
-        #ff9d35,
-        #e45b24
-    );
-
-    /* Transitions */
-    --transition: all 0.3s ease;
+    /* Old names kept on purpose, so games.css and
+       responsive.css keep working until we restyle them. */
+    --bg-primary: var(--wood-dark);
+    --bg-secondary: var(--wood-mid);
+    --bg-card: var(--wood-light);
+    --accent-purple: var(--mustard);
+    --accent-blue: var(--brass);
+    --accent-cyan: var(--cream);
+    --text-primary: var(--cream);
+    --text-secondary: var(--cream-dim);
+    --border-color: rgba(201, 149, 60, 0.35);
+    --gradient-primary: linear-gradient(135deg, var(--rust), #8f3419);
 }
 
 
@@ -58,10 +63,11 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.6;
+    font-family: var(--font-body);
+    background-color: var(--wood-dark);
+    background-image: url('../assets/images/wood.svg');
+    color: var(--cream);
+    line-height: 1.7;
     overflow-x: hidden;
 }
 
@@ -86,7 +92,7 @@ a {
 }
 
 section {
-    padding: 100px 0;
+    padding: 90px 0;
 }
 
 [hidden] {
@@ -96,6 +102,7 @@ section {
 
 /* =========================================
    3. NAVIGATION BAR
+   A dark beam with a brass strip underneath.
 ========================================= */
 
 .navbar {
@@ -103,14 +110,14 @@ section {
     top: 0;
     z-index: 1000;
 
-    background: rgba(15, 10, 18, 0.94);
-    backdrop-filter: blur(15px);
-
-    border-bottom: 1px solid var(--border-color);
+    background: var(--wood-dark);
+    background-image: url('..assests/images/wood.svg');
+    border-bottom: 4px solid var(--brass);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
 }
 
 .nav-container {
-    height: 80px;
+    height: 76px;
 
     display: flex;
     align-items: center;
@@ -122,36 +129,40 @@ section {
     align-items: center;
     gap: 10px;
 
-    font-size: 21px;
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-size: 22px;
     letter-spacing: 1px;
 }
 
 .logo-icon {
-    font-size: 27px;
+    font-size: 26px;
 }
 
 .logo-highlight {
-    color: var(--accent-blue);
+    color: var(--mustard);
 }
 
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 34px;
 }
 
 .nav-link {
-    color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--cream-dim);
+    font-size: 16px;
+    font-weight: 700;
+
+    padding: 4px 2px;
+    border-bottom: 3px solid transparent;
 
     transition: var(--transition);
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--accent-blue);
+    color: var(--mustard);
+    border-bottom-color: var(--mustard);
 }
 
 .menu-toggle {
@@ -165,246 +176,191 @@ section {
 .menu-toggle span {
     display: block;
 
-    width: 25px;
-    height: 2px;
+    width: 26px;
+    height: 3px;
 
     margin: 5px 0;
 
-    background: white;
+    background: var(--brass);
 }
 
 
 /* =========================================
-   4. HERO SECTION - RETRO ARCADE
+   4. HERO SECTION
+   Left: a painted sign. Right: the cabinet.
 ========================================= */
 
 .hero-section {
-    position: relative;
-    min-height: 650px;
+    min-height: 640px;
 
     display: flex;
     align-items: center;
 
-    padding: 0;
-    overflow: hidden;
-
-    background: #120d18;
+    /* a warm lamp glow behind the cabinet */
+    background:
+        radial-gradient(
+            circle at 78% 50%,
+            rgba(224, 160, 48, 0.22),
+            transparent 42%
+        );
 }
-
-/* Arcade Artwork */
-
-.hero-background {
-    position: absolute;
-    inset: 0;
-
-    background-image: url("../assets/images/arcade-hero.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    transform: scale(1.02);
-}
-
-/* Dark overlay for readable text */
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        90deg,
-        rgba(12, 8, 15, 0.95) 0%,
-        rgba(12, 8, 15, 0.82) 35%,
-        rgba(12, 8, 15, 0.35) 70%,
-        rgba(12, 8, 15, 0.15) 100%
-    );
-
-    z-index: 1;
-}
-
-/* Hero content */
 
 .hero-container {
-    position: relative;
-    z-index: 2;
-
-    width: 90%;
-    max-width: 1200px;
-
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 50px;
 }
 
 .hero-content {
-    max-width: 650px;
-    padding: 80px 0;
+    flex: 1;
+    max-width: 620px;
+
+    /* the "sign board" */
+    background: var(--wood-light);
+    background-image: url('..assests/images/wood.svg');
+    background-blend-mode: soft-light;
+
+    border: 4px solid var(--brass);
+    border-radius: 6px;
+    box-shadow: 8px 8px 0 #000;
+
+    padding: 48px 44px;
+    position: relative;
 }
 
-/* Arcade tag */
+/* four brass nails in the corners of the sign */
+.hero-content::before,
+.hero-content::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 10px;
 
-.hero-tag {
+    background:
+        radial-gradient(circle, var(--brass) 4px, transparent 5px) left / 10px 10px no-repeat,
+        radial-gradient(circle, var(--brass) 4px, transparent 5px) right / 10px 10px no-repeat;
+}
+
+.hero-content::before { top: 10px; }
+.hero-content::after  { bottom: 10px; }
+
+.hero-tag,
+.section-tag {
     display: inline-block;
 
-    color: #ffb347;
+    color: var(--mustard);
 
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 3px;
+    font-size: 15px;
+    font-weight: 700;
 
-    padding: 10px 15px;
-
-    background: rgba(255, 179, 71, 0.08);
-    border: 1px solid rgba(255, 179, 71, 0.35);
-    border-radius: 4px;
-
-    margin-bottom: 25px;
+    margin-bottom: 14px;
 }
-
-/* Hero heading */
 
 .hero-content h1 {
-    font-size: clamp(45px, 6vw, 82px);
-    line-height: 1.05;
-    font-weight: 1000;
-    letter-spacing: -2px;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--cream);
 
-    color: #fff4dc;
-
-    text-shadow:
-        3px 3px 0 #271323,
-        0 0 25px rgba(255, 145, 40, 0.2);
+    text-shadow: 3px 3px 0 #000;
 }
 
+/* second line of the headline is painted in rust, like a shop sign */
 .hero-content h1 span {
     display: block;
-
-    color: #ff9d35;
-
-    background: none;
-    background-clip: unset;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: #ff9d35;
-
-    text-shadow:
-        3px 3px 0 #431e19,
-        0 0 20px rgba(255, 157, 53, 0.4);
+    color: var(--mustard);
 }
-
-/* Hero description */
 
 .hero-content p {
-    max-width: 520px;
+    color: var(--cream);
 
-    color: #d7c6b4;
+    font-size: 17px;
+    line-height: 1.8;
 
-    font-size: 16px;
-    line-height: 1.9;
-
-    margin: 25px 0 35px;
-}
-
-/* Arcade entrance button */
-
-.hero-content .btn-primary {
-    background: linear-gradient(
-        135deg,
-        #ff9d35,
-        #e45b24
-    );
-
-    color: #1b100b;
-
-    border: 2px solid #ffc46e;
-    border-radius: 5px;
-
-    padding: 16px 28px;
-
-    font-weight: 900;
-    letter-spacing: 1.5px;
-
-    box-shadow:
-        0 0 15px rgba(255, 132, 37, 0.25),
-        0 5px 0 #813b1b;
-
-    transition: all 0.25s ease;
-}
-
-.hero-content .btn-primary:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 0 25px rgba(255, 132, 37, 0.45),
-        0 7px 0 #813b1b;
-
-    background: linear-gradient(
-        135deg,
-        #ffbd59,
-        #ff742b
-    );
+    margin: 22px 0 32px;
+    max-width: 500px;
 }
 
 
 /* =========================================
    5. BUTTONS
+   Chunky, like pressing a real arcade button.
 ========================================= */
 
 .btn {
-    border: none;
-    border-radius: 8px;
+    border: 3px solid #000;
+    border-radius: 6px;
 
     padding: 14px 24px;
 
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: 1px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 12px;
 
+    box-shadow: var(--pixel-shadow);
     transition: var(--transition);
 }
 
-.btn-primary {
-    background: var(--gradient-primary);
-    color: #1b100b;
-
-    box-shadow: 0 8px 25px rgba(255, 126, 42, 0.2);
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
 }
 
-.btn-primary:hover {
-    transform: translateY(-3px);
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #000;
+}
 
-    box-shadow: 0 12px 30px rgba(255, 126, 42, 0.35);
+.btn-primary {
+    background: var(--rust);
+    color: var(--cream);
 }
 
 .btn-secondary {
-    background: var(--bg-card);
-    color: white;
-
-    border: 1px solid var(--border-color);
-}
-
-.btn-secondary:hover {
-    border-color: var(--accent-blue);
+    background: var(--wood-light);
+    color: var(--cream);
+    border-color: var(--brass);
 }
 
 
 /* =========================================
-   6. SECTION TAGS
+   6. HERO CABINET IMAGE
 ========================================= */
 
-.section-tag {
-    display: inline-block;
+.hero-visual {
+    flex: 1;
 
-    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
+.cabinet-img {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
 
-    margin-bottom: 20px;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.6));
+}
+
+/* The one moving thing on the page:
+   the cabinet screen flickers like an old CRT. */
+.cabinet-img .screen {
+    animation: crt-flicker 3.5s steps(2, end) infinite;
+}
+
+@keyframes crt-flicker {
+    0%, 92%, 100% { opacity: 1; }
+    94%           { opacity: 0.8; }
+    96%           { opacity: 1; }
+    98%           { opacity: 0.85; }
 }
 
 
@@ -413,104 +369,78 @@ section {
 ========================================= */
 
 .games-section {
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(255, 126, 42, 0.05),
-            transparent 50%
-        ),
-        var(--bg-secondary);
+    background: rgba(0, 0, 0, 0.35);
+
+    border-top: 4px solid var(--brass);
+    border-bottom: 4px solid var(--brass);
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 55px;
+    margin-bottom: 50px;
 }
 
 .section-heading h2,
 .about-content h2 {
-    font-size: 38px;
-    font-weight: 900;
-    letter-spacing: -1px;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 400;
+    text-shadow: 3px 3px 0 #000;
 }
 
 .section-heading h2 span,
 .about-content h2 span {
-    color: var(--accent-blue);
+    color: var(--mustard);
 }
 
 .section-heading p {
-    color: var(--text-secondary);
+    color: var(--cream-dim);
     margin-top: 12px;
 }
 
 .games-grid {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
-    gap: 25px;
+    gap: 30px;
 }
 
 
 /* =========================================
    8. GAME CARDS
+   Each card is a wooden plaque with a
+   brass medallion for the icon.
 ========================================= */
 
 .game-card {
     position: relative;
 
-    background: linear-gradient(
-        145deg,
-        #291e2b,
-        #1c1420
-    );
+    background: var(--wood-light);
+    background-image: url('../assets/images/wood.svg');
+    background-blend-mode: soft-light;
 
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border: 4px solid var(--wood-dark);
+    outline: 2px solid var(--brass);
+    outline-offset: -8px;
+    border-radius: 6px;
 
-    padding: 30px;
+    padding: 36px 30px 30px;
+    box-shadow: 6px 6px 0 #000;
 
     transition: var(--transition);
-
-    overflow: hidden;
-}
-
-.game-card::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 3px;
-
-    background: var(--gradient-primary);
-
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.game-card:hover::before {
-    opacity: 1;
 }
 
 .game-card:hover {
-    transform: translateY(-8px);
-
-    border-color: rgba(255, 157, 53, 0.55);
-
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.35),
-        0 0 20px rgba(255, 126, 42, 0.05);
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 #000;
 }
 
 .game-card-icon {
-    width: 65px;
-    height: 65px;
+    width: 68px;
+    height: 68px;
 
-    border-radius: 12px;
+    border-radius: 50%;
+    border: 4px solid var(--brass);
+    background: var(--wood-dark);
 
     display: flex;
     align-items: center;
@@ -518,73 +448,54 @@ section {
 
     font-size: 32px;
 
-    margin-bottom: 25px;
-
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 22px;
 }
 
-.tic-icon {
-    background: rgba(181, 108, 255, 0.12);
-}
-
-.rps-icon {
-    background: rgba(255, 157, 53, 0.12);
-}
-
-.memory-icon {
-    background: rgba(255, 209, 102, 0.12);
-}
-
-.snake-icon {
-    background: rgba(142, 224, 107, 0.12);
-}
-
-.pong-icon {
-    background: rgba(255, 92, 92, 0.12);
-}
+/* Each icon gets its own faded paint colour inside the ring */
+.tic-icon    { background: #4a2a1c; }
+.rps-icon    { background: #1f3a38; }
+.memory-icon { background: #3d3216; }
+.snake-icon  { background: #1f3a28; }
+.pong-icon   { background: #4a2218; }
 
 .game-category {
     display: inline-block;
 
-    color: var(--accent-cyan);
+    background: var(--cream);
+    color: var(--wood-dark);
 
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1.5px;
 
-    margin-bottom: 10px;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+
+    /* ticket shape: slightly cut corners */
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
 }
 
 .game-card h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 10px;
 }
 
 .game-card p {
-    color: var(--text-secondary);
+    color: var(--cream);
 
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.7;
 
     min-height: 75px;
-
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .btn-game {
     width: 100%;
 
-    background: rgba(255, 157, 53, 0.08);
-
-    border: 1px solid rgba(255, 157, 53, 0.22);
-
-    color: #ffbd72;
-}
-
-.btn-game:hover {
-    background: var(--gradient-primary);
-    color: #1b100b;
-    border-color: #ffbd72;
+    background: var(--mustard);
+    color: var(--wood-dark);
 }
 
 
@@ -592,19 +503,8 @@ section {
    9. ABOUT SECTION
 ========================================= */
 
-.about-section {
-    background:
-        radial-gradient(
-            circle at 100% 50%,
-            rgba(181, 108, 255, 0.04),
-            transparent 40%
-        ),
-        var(--bg-primary);
-}
-
 .about-container {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 
     gap: 70px;
@@ -612,44 +512,40 @@ section {
 }
 
 .about-content h2 {
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .about-content p {
-    color: var(--text-secondary);
+    color: var(--cream);
 
-    font-size: 15px;
-    line-height: 1.9;
+    font-size: 16px;
+    line-height: 1.85;
 
     margin-bottom: 15px;
 }
 
 .about-features {
     display: grid;
-
     grid-template-columns: repeat(2, 1fr);
 
-    gap: 18px;
+    gap: 20px;
 }
 
+/* small "price tag" style cards */
 .feature-card {
-    background: linear-gradient(
-        145deg,
-        #291e2b,
-        #1c1420
-    );
+    background: var(--cream);
+    color: var(--wood-dark);
 
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border: 3px solid #000;
+    border-radius: 4px;
+    box-shadow: var(--pixel-shadow);
 
-    padding: 25px;
-
+    padding: 22px;
     transition: var(--transition);
 }
 
 .feature-card:hover {
-    border-color: var(--accent-blue);
-    transform: translateY(-5px);
+    transform: rotate(-1.5deg);
 }
 
 .feature-card span {
@@ -657,13 +553,16 @@ section {
 }
 
 .feature-card h3 {
-    font-size: 17px;
-    margin: 12px 0 5px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 400;
+    margin: 8px 0 4px;
 }
 
 .feature-card p {
-    color: var(--text-secondary);
-    font-size: 12px;
+    color: #4a3624;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 
@@ -672,20 +571,17 @@ section {
 ========================================= */
 
 .footer {
-    background: #0b0810;
+    background: #0f0905;
 
-    border-top: 1px solid var(--border-color);
-
-    padding-top: 65px;
+    border-top: 4px solid var(--brass);
+    padding-top: 60px;
 }
 
 .footer-container {
     display: grid;
-
     grid-template-columns: 2fr 1fr 1fr;
 
     gap: 50px;
-
     padding-bottom: 45px;
 }
 
@@ -694,42 +590,43 @@ section {
 }
 
 .footer-brand p {
-    color: var(--text-secondary);
+    color: var(--cream-dim);
 
-    font-size: 13px;
-    max-width: 300px;
+    font-size: 15px;
+    max-width: 320px;
 }
 
 .footer-links,
 .footer-tech {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .footer-links h3,
 .footer-tech h3 {
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--mustard);
 
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .footer-links a,
 .footer-tech p {
-    color: var(--text-secondary);
-
-    font-size: 13px;
+    color: var(--cream-dim);
+    font-size: 15px;
 
     transition: var(--transition);
 }
 
 .footer-links a:hover {
-    color: var(--accent-blue);
+    color: var(--mustard);
 }
 
 .footer-bottom {
-    border-top: 1px solid var(--border-color);
+    border-top: 2px dashed var(--border-color);
 
     padding: 20px 5%;
 
@@ -740,8 +637,8 @@ section {
 }
 
 .footer-bottom p {
-    color: #857667;
-    font-size: 11px;
+    color: var(--cream-dim);
+    font-size: 13px;
 }
 
 
@@ -751,11 +648,28 @@ section {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 2px solid var(--accent-cyan);
+    outline: 3px solid var(--cream);
     outline-offset: 4px;
 }
 
 ::selection {
-    background: var(--accent-blue);
-    color: #1b100b;
+    background: var(--mustard);
+    color: var(--wood-dark);
+}
+
+/* Respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cabinet-img .screen {
+        animation: none;
+    }
+
+    .btn,
+    .game-card,
+    .feature-card {
+        transition: none;
+    }
 }
